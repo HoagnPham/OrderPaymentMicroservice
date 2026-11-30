@@ -19,6 +19,10 @@ trên 5 module C, cùng một runner end-to-end tái lập chuỗi kiểm chứn
 
 Hình tổng hợp từ các kết quả đã lưu, không phải ảnh chụp một lần chạy mới. Xem [tổng hợp unit và integration tests](security-analysis/results/application_tests.results.json), [kết quả hoàn tiền khi PostgreSQL kết nối lại](security-analysis/results/postgres_reconnect_refund.results.json) và [kết quả hoàn tiền khi tiến trình API khởi động lại](security-analysis/results/refund_restart.results.json). Các kịch bản dùng cổng thanh toán giả lập chạy local.
 
+**Ảnh chụp từ lần chạy kiểm thử phục hồi thực tế (Hình 12, báo cáo nhóm 9):** Hai ca charge và refund đều đạt khi PostgreSQL dừng rồi kết nối lại, không khởi động lại API. Ảnh đã cắt bỏ dấu nhắc terminal; đây là hai ca riêng, không phải tổng số ca trong toàn bộ suite.
+
+![Ảnh terminal: 2 ca phục hồi đạt, readiness 200 → 503 → 200 và refund chỉ trả tồn kho một lần](docs/images/orderpayment-recovery-run.png)
+
 ## Cấu trúc
 
 ```text
