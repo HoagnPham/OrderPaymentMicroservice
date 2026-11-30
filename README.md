@@ -23,6 +23,22 @@ Hình tổng hợp từ các kết quả đã lưu, không phải ảnh chụp m
 
 ![Ảnh terminal: 2 ca phục hồi đạt, readiness 200 → 503 → 200 và refund chỉ trả tồn kho một lần](docs/images/orderpayment-recovery-run.png)
 
+### Ảnh terminal từ báo cáo kiểm thử
+
+Các ảnh dưới đây là phần kết quả trích từ báo cáo nhóm 9. Mỗi ảnh minh chứng một nhóm kiểm tra, không thay thế báo cáo toàn bộ suite.
+
+- **CBMC và Valgrind (Hình 5):** CBMC đạt 10/10 ca trong giới hạn unwind 64; Valgrind đạt 10/10 ca. Đây là các kiểm tra trên mô-đun C, không phải kết quả bao phủ toàn bộ ứng dụng .NET.
+
+  ![Terminal: CBMC 10 trên 10 và Valgrind 10 trên 10](docs/images/orderpayment-cbmc-valgrind.png)
+
+- **Fuzzing .NET có đo độ phủ (Hình 9):** 4/4 ca đạt. Trong phạm vi được đo: độ phủ dòng 91,05%, nhánh 97,5%, phương thức 84,61%.
+
+  ![Terminal: bốn ca fuzzing .NET đạt và bảng độ phủ](docs/images/orderpayment-whitebox-fuzz.png)
+
+- **Kiểm thử HTTP hộp đen (Hình 10):** 601 yêu cầu trên môi trường test có PostgreSQL, không ghi nhận HTTP 5xx hoặc assertion thất bại trong lượt được ghi lại.
+
+  ![Terminal: 601 yêu cầu HTTP kiểm thử, không có 5xx hay assertion thất bại](docs/images/orderpayment-blackbox-http.png)
+
 ## Cấu trúc
 
 ```text
