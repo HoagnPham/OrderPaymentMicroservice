@@ -13,6 +13,12 @@ Gateway là DurableFake local, chưa phải provider thu tiền thật hoặc pr
 Memcheck (10/10 case) và pipeline CNF/DIMACS + DRAT proof/UNSAT core (10/10 case)
 trên 5 module C, cùng một runner end-to-end tái lập chuỗi kiểm chứng nhanh.
 
+## Minh chứng kiểm thử
+
+![Tóm tắt kết quả OrderPayment: 149 unit tests, 35 integration tests và kịch bản hoàn tiền khi PostgreSQL kết nối lại](docs/images/orderpayment-test-evidence.svg)
+
+Hình tổng hợp từ các kết quả đã lưu, không phải ảnh chụp một lần chạy mới. Xem [tổng hợp unit và integration tests](security-analysis/results/application_tests.results.json), [kết quả hoàn tiền khi PostgreSQL kết nối lại](security-analysis/results/postgres_reconnect_refund.results.json) và [kết quả hoàn tiền khi tiến trình API khởi động lại](security-analysis/results/refund_restart.results.json). Các kịch bản dùng cổng thanh toán giả lập chạy local.
+
 ## Cấu trúc
 
 ```text
