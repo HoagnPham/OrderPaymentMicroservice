@@ -1027,8 +1027,7 @@ liệu thẻ. Browser smoke có 0 uncaught JS exceptions trong flow đạt oracl
 card fields không dùng, logout navbar và payment double-submit. Live test dùng
 provider mô phỏng, không là provider/browser matrix hoặc production deployment.
 External fonts bị block để không phụ thuộc mạng; dữ liệu/process test được cleanup.
-Nguồn: [kịch bản thuyết trình và demo](../KICH_BAN_THUYET_TRINH_VA_DEMO.md),
-[application_smoke.results.json](../results/application_smoke.results.json).
+Nguồn: [application_smoke.results.json](../results/application_smoke.results.json).
 
 Với browser network fault, pass criterion không chỉ đếm uncaught JS exception:
 control phải tải được card; mỗi fault response phải làm app rời skeleton và render

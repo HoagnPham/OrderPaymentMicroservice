@@ -1,7 +1,6 @@
 # Tài liệu và công cụ kiểm chứng Order–Payment
 
-Đọc [README gốc](../README.md) để build/run project. Dùng
-[kịch bản thuyết trình và demo](KICH_BAN_THUYET_TRINH_VA_DEMO.md) khi bảo vệ.
+Đọc [README gốc](../README.md) để build, chạy dự án và đối chiếu minh chứng kiểm thử.
 [Báo cáo](report/BAO_CAO.md) và [Phụ lục A–G](report/PHU_LUC_A_G.md) là tài liệu
 kỹ thuật chính; không giữ thêm một báo cáo tiến độ với số liệu cũ.
 

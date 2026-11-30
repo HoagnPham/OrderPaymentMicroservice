@@ -85,8 +85,7 @@ thay summary toàn suite.
 | [Process-kill charge](security-analysis/results/process_restart.results.json) | API process mới phục hồi charge sau journal |
 | [Process-kill refund](security-analysis/results/refund_restart.results.json) | Giữ charge reference, refund và release một lần |
 
-Đọc [hướng dẫn chi tiết](security-analysis/KICH_BAN_THUYET_TRINH_VA_DEMO.md#5-demo-chính-chargerefund-khi-postgresql-ngắt-và-phục-hồi)
-để chạy riêng từng case, in timeline và giải thích các assertions.
+Mỗi JSON trong bảng lưu kết quả của kịch bản tương ứng để đối chiếu.
 
 ## Chạy toàn suite và sinh báo cáo
 
@@ -129,7 +128,7 @@ HTTP fuzz dùng executable + PostgreSQL local, browser fuzz dùng Chrome CDP,
 coverage-guided fuzz dùng GCC `trace-pc` trên C fixture tổng hợp.
 Mặc định runner không rerun 184 test .NET; nó kiểm evidence
 `application_tests.results.json` đã lưu. Runner không chạy GUI Windows của thầy;
-mục `atpm_gui` ghi BLOCKED và trỏ về checklist thủ công trong kịch bản demo.
+mục `atpm_gui` ghi BLOCKED vì không chạy phần GUI đó.
 
 Chạy riêng các lớp C chuyên sâu:
 

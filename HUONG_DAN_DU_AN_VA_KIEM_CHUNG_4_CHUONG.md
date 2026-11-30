@@ -298,7 +298,7 @@ EF InMemory hỗ trợ unit test nhanh, không tái hiện toàn bộ transactio
 | `run_analysis.py` | Orchestrator **legacy**, import module trong `ATPM/`; không nằm trong chuỗi lệnh độc lập của tài liệu này. |
 | `create_datasets.py` | Generator **legacy** cho model cơ sở và vulnerability dataset; import helper từ run_analysis. Có thể ghi đè dữ liệu đã bổ sung, không chạy chỉ để đọc/demo project. |
 
-Các tài liệu `IMPLEMENTATION_CONTRACTS.md`, `OPERATIONS.md`, `PHAM_VI_KIEM_CHUNG.md`, `GIAI_THICH_KIEM_THU_INPUT_VALIDATOR.md`, `KICH_BAN_THUYET_TRINH_VA_DEMO.md` đã có trong working tree và là link chính thức của bộ hồ sơ. Nếu một bản clone chỉ có source, dùng source/evidence hiện còn và bổ sung tài liệu từ bản đóng gói đầy đủ.
+Các tài liệu `IMPLEMENTATION_CONTRACTS.md`, `OPERATIONS.md`, `PHAM_VI_KIEM_CHUNG.md`, `GIAI_THICH_KIEM_THU_INPUT_VALIDATOR.md` đã có trong working tree và là link chính thức của bộ hồ sơ. Nếu một bản clone chỉ có source, dùng source/evidence hiện còn và bổ sung tài liệu từ bản đóng gói đầy đủ.
 
 ### A.10. Mô phỏng bộ nhớ — `security-analysis/c-memory/`
 
@@ -837,30 +837,6 @@ DFSan là framework dynamic data-flow gắn/lan truyền nhãn và để client 
 - Frontend vẫn có Chrome smoke một flow thật và checkout helper với mocked fetch; chưa phủ login/cart/payment network faults hay nhiều browser.
 - PASS của .NET campaign/HTTP campaign/C fixture chỉ là không có failure theo oracle trong budget đã chạy; không là chứng minh mọi input, path hay toàn API an toàn.
 
-### E.10. Kịch bản bảo vệ Chương 4 — nói, chạy, show
-
-Khi bảo vệ không đọc lại toàn bộ E.1–E.9. Dùng bảng dưới đây để nói đúng trọng
-tâm, chạy đúng lệnh và mở đúng evidence. Lệnh chi tiết và thứ tự 8 phút nằm ở
-[`TonghopLenhCMD.md`](TonghopLenhCMD.md), mục 4.7–4.8; bản runbook đầy đủ (timeline,
-lời thoại, Q&A, checklist) ở
-[`KICH_BAN_THUYET_TRINH_CHUONG4.md`](KICH_BAN_THUYET_TRINH_CHUONG4.md).
-
-| Phần | Nói gì | Chạy | Show |
-| --- | --- | --- | --- |
-| Structured .NET fuzz | 5 target, seed `20261009`, oracle, 25.000 vòng/campaign + 2.000 stateful; `ArgumentException` là reject hợp lệ, không phải crash. | `python3 security-analysis/run_fuzzing.py` | `results/application_fuzzing.results.json`: `tests`, `seed`, `crash_policy`, `coverage`; `SecurityFuzzingTests.cs`, `FuzzCorpus/order_requests.json`. |
-| Coverage line/branch | Coverlet chỉ cho 5 target; 91,05% line / 97,50% branch; InputValidator 97,22% là lượt unit; line/branch không phải path/edge. | mục F.6 | `results/coverage_summary.json`, hai file Cobertura; đọc rate theo class. |
-| HTTP black-box fuzz | Executable + PostgreSQL thật, 601 request, semantic feedback + DB oracle, 0 HTTP 5xx; không phải coverage-guided. | `python3 security-analysis/http_fuzz.py --iterations 500 --no-build` | `results/http_fuzz.results.json`: `requests_executed`, `coverage.unique_features/edges`, `database.invariant_checks`, `http.5xx`. |
-| Browser CDP | Chrome thật, chặn `/api/products`; control 8 card, 7/7 fault hiện error state + retry; harness fail nếu UI không hiện lỗi; không phải proxy/WAN. | `python3 security-analysis/browser/network_fuzz.py` | `results/browser_network_fuzz.results.json`: `scenario_ok`, `product_state_text`, `all_javascript_errors`. |
-| Coverage-guided C fixture | GCC `trace-pc`, edge map, queue; 20.000 mutation, 81 → 148 map entry; không phải coverage ASP.NET. | `python3 security-analysis/run_c_coverage_fuzz.py --iterations 20000` | `results/c_coverage_fuzz.results.json`: `guided.initial_edges/final_edges/queue_size/crashes`. |
-| Crash và giới hạn | Crash là input chạm bug, không phải do nhiều dữ liệu; chưa auto minimize; app chưa code-coverage-guided/path-edge/symbolic/taint tự động. | mục 4.6 Tonghop | `crash_policy`; phần `limitations` của từng evidence. |
-
-Câu chốt nên dùng: **“Bốn lớp fuzz là structured .NET, HTTP black-box, browser CDP
-interception và coverage-guided C fixture. Mỗi lớp có phạm vi riêng; 25.000
-iteration, 601 HTTP request, 148 map entry C fixture và 97,50% branch của 5 target
-không được dùng để kết luận toàn API, database, frontend hay mọi path.”**
-
-<a id="lenh-chay"></a>
-
 ## F. Các lệnh chạy đầy đủ
 
 ### F.1. Môi trường và quy tắc chạy
@@ -1234,14 +1210,3 @@ pwsh -File ./test-api.ps1 -BaseUrl http://localhost:5246/api
 ```
 
 `pwsh` chỉ cần nếu chạy script PowerShell. Script này tạo user/cart/order/payment và trừ stock trên DB bạn cấu hình; muốn kiểm tra tự dọn môi trường hãy dùng integration fixtures. `test-quick.sh` là helper cũ với cổng khác, nên ưu tiên flow đã nêu.
-
-### F.11. Cách trình bày 4 chương khi bảo vệ
-
-| Chương | Điều có thể khẳng định theo evidence | Kết quả nên mở minh họa |
-| --- | --- | --- |
-| 1 | Đã đặc tả threat/contracts, dựng Kripke/recovery model, kiểm property/mutation và validation bằng kịch bản thật. | Recovery JSON, state-response CSV, liveness audit và browser/reconnect evidence. |
-| 2 | Đã mô phỏng 5 lỗi memory C và so BUGGY/FIXED; dùng GCC/Cppcheck/scanner/ASan/UBSan/LSan, 22 ca đúng oracle; thêm CBMC 10/10 và Valgrind 10/10. | Static findings riêng từng tool, sanitizer log, CBMC/Valgrind evidence và layout. |
-| 3 | Đã dùng Z3 cho số học payment/inventory, SAT/UNSAT/witness; kiểm graph/TLA+; CBMC có bound và CNF/DIMACS + DRAT proof/UNSAT core cho 5 module C; chưa BMC/proof cho C#. | Hai file .z3, 7+3 verdict, stock witness 10−6−6, `bmc-analysis.json`, `sat-pipeline.json`. |
-| 4 | Đã fuzz structured input/state pairs bằng fixed seed, oracle và Coverlet; thêm black-box HTTP semantic feedback + DB oracle, Chrome CDP network fault và coverage-guided trace-pc trên C fixture; app ASP.NET chưa code-coverage-guided/path-edge/taint tự động. | Corpus, SecurityFuzzingTests.cs, fuzz JSON, HTTP/browser network evidence, C fixture evidence và class coverage XML. |
-
-Các link tài liệu công cụ trong bài chỉ giải thích cơ chế công cụ. Chứng cứ dự án vẫn là source/model/test/log hiện có; tài liệu của tool không thay kết quả đã chạy của project.
